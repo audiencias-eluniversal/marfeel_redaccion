@@ -1,5 +1,27 @@
-﻿.env
+# Credenciales y tokens (NUNCA subir al repo)
+.env
+.env.*
+!.env.example
+credenciales.md
+token.json
+**/token.json
+**/credenciales.md
+
+# Perfiles temporales de navegador (Edge/Chrome) en renders
+**/prof/
+**/prof[0-9]*/
+
+# Datos, respaldos y logs
 *.csv
 *.xlsx
+*.bak
+*.bak_*
+*.log
+
+# Python y herramientas locales
 __pycache__/
+*.pyc
 .claude/
+
+# Archivo local de secretos para migración entre equipos
+marfeel_redaccion.zip

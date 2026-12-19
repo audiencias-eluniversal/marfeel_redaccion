@@ -40,12 +40,27 @@ class ErrorAPI(Exception):
         self.status, self.cuerpo = status, cuerpo
 
 
+def _cargar_env(ruta):
+    if not ruta.exists():
+        return
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith("#") or "=" not in linea:
+            continue
+        k, v = linea.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
 def _credenciales():
+    _cargar_env(BASE_DIR / ".env")
+    _cargar_env(BASE_DIR.parent / ".env")
     correo, clave = os.environ.get("MARFEEL_EMAIL"), os.environ.get("MARFEEL_PASSWORD")
     if correo and clave:
         return correo, clave
     if not CREDENCIALES_MD.exists():
-        raise SystemExit("Faltan credenciales: crea credenciales.md (ver credenciales.ejemplo.md) "
+        raise SystemExit("Faltan credenciales: crea .env (o credenciales.md) "
                          "o define MARFEEL_EMAIL y MARFEEL_PASSWORD.")
     t = CREDENCIALES_MD.read_text(encoding="utf-8")
     c, p = re.search(r"\*\*Correo:\*\*\s*`([^`]+)`", t), re.search(r"\*\*Contraseña:\*\*\s*`([^`]+)`", t)

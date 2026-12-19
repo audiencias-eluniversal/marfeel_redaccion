@@ -1,23 +1,41 @@
 """Autenticación contra Marfeel (newsroom.bi): obtiene, guarda y renueva el token."""
 import json
-import re
+import os
 from pathlib import Path
 
 import requests
 
 BASE_DIR = Path(__file__).parent
-CREDENCIALES_MD = BASE_DIR / "credenciales.md"
+ENV_FILE = BASE_DIR / ".env"
 TOKEN_FILE = BASE_DIR / "token.json"
 SIGNIN_URL = "https://api.newsroom.bi/api/user/signin"
 
 
+def _cargar_env(ruta=ENV_FILE):
+    """Carga variables KEY=VALUE desde .env si existe, sin sobrescribir el entorno."""
+    if not ruta.exists():
+        return
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith("#") or "=" not in linea:
+            continue
+        k, v = linea.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
 def leer_credenciales():
-    texto = CREDENCIALES_MD.read_text(encoding="utf-8")
-    correo = re.search(r"\*\*Correo:\*\*\s*`([^`]+)`", texto)
-    clave = re.search(r"\*\*Contraseña:\*\*\s*`([^`]+)`", texto)
+    _cargar_env()
+    correo = os.environ.get("MARFEEL_EMAIL")
+    clave = os.environ.get("MARFEEL_PASSWORD")
     if not correo or not clave:
-        raise RuntimeError("No pude leer correo/contraseña de credenciales.md")
-    return correo.group(1), clave.group(1)
+        raise RuntimeError(
+            "Faltan MARFEEL_EMAIL o MARFEEL_PASSWORD. "
+            "Copia .env.example a .env y define tus credenciales de Marfeel."
+        )
+    return correo, clave
 
 
 def _extraer_token(data):
