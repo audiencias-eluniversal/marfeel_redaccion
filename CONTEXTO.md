@@ -18,17 +18,18 @@ Se parte de un **análisis general del contenido de la redacción** y se irá am
 ### Autenticación
 
 - `POST https://api.newsroom.bi/api/user/signin` con JSON `{"email": ..., "password": ...}` devuelve un token.
-- El token se guarda localmente en `token.json` y se reutiliza.
+- El token se guarda localmente en `token.json` (ignorado por Git) y se reutiliza.
 - **Regla:** si una consulta falla por token inválido o vencido (401/403), se descarta el token, se vuelve a autenticar y se reintenta la consulta una vez.
-- Las credenciales viven en `credenciales.md` (privado, nunca copiarlas a otros archivos ni al chat).
+- Las credenciales viven en `.env` (`MARFEEL_EMAIL` y `MARFEEL_PASSWORD`, copiado desde `.env.example`). **Nunca** crear ni subir `credenciales.md`, `.env` ni `token.json` a Git, ni copiarlos a otros archivos o al chat.
 
 ## 3. Estructura actual
 
 | Archivo | Para qué sirve |
 |---|---|
-| `credenciales.md` | Correo y contraseña del signin. **Sensible.** |
-| `auth.py` | Lee credenciales, hace signin, guarda y renueva el token (`obtener_token(forzar=False)`). |
-| `token.json` | Token vigente en caché. **Sensible**, se regenera solo. |
+| `.env` | Correo y contraseña del signin (`MARFEEL_EMAIL`, `MARFEEL_PASSWORD`). **Sensible, ignorado por Git.** |
+| `.env.example` | Plantilla segura de variables de entorno (sí va en Git). |
+| `auth.py` | Carga `.env` (o variables de entorno), hace signin, guarda y renueva el token (`obtener_token(forzar=False)`). |
+| `token.json` | Token vigente en caché. **Sensible, ignorado por Git**, se regenera solo. |
 | `descargar.py` | Ejecuta una consulta de `config/` y guarda CSV + JSON crudo. Uso: `python descargar.py config/qNN_nombre.json` |
 | `medium_por_url.py` | Toma el top de URL de un `q02` ya descargado y trae el traffic medium de todas esas URL juntas (groupBy url+medium, paginado). Uso: `python medium_por_url.py config/q02_articulos.json` |
 | `periodos.py` | Periodos de análisis: `semana` (lunes a domingo) y `mes` (día 1 a una fecha), su carpeta de salida y los valores por defecto (semana anterior a la actual; mes hasta ayer con los mismos días del mes anterior). |
@@ -206,13 +207,15 @@ Cada consulta = **Explore + periodo + (opcional) grupo de trabajo**. El script c
 
 ## 7. Reglas para quien continúe el proyecto
 
-1. No escribir credenciales ni tokens en código, logs, ni en este documento.
-2. No inventar el formato de la API de Marfeel: basarse en peticiones reales proporcionadas por el usuario.
-3. Para añadir un análisis nuevo, preferir editar `config/` antes que el código.
-4. Antes de ejecutar descargas masivas, probar con una sola consulta.
-5. Si el proyecto se sube a git, excluir `credenciales.md` y `token.json`.
+1. **Seguridad (crítico):** no escribir credenciales, contraseñas ni tokens en código, logs, documentación ni en el chat. Usar siempre `.env` (a partir de `.env.example`) o variables de entorno (`MARFEEL_EMAIL` / `MARFEEL_PASSWORD`).
+2. **Git / GitHub (crítico):** nunca subir `.env`, `credenciales.md`, `token.json`, `marfeel_redaccion.zip`, perfiles temporales de navegador (`prof/`, `prof*/`), `*.bak*` ni `*.log`. Revisar `.gitignore` y `git status` antes de cada `git commit` / `git push` (especialmente al añadir carpetas de `salida/puntuales/`).
+3. No inventar el formato de la API de Marfeel: basarse en peticiones reales proporcionadas por el usuario.
+4. Para añadir un análisis nuevo, preferir editar `config/` antes que el código.
+5. Antes de ejecutar descargas masivas, probar con una sola consulta.
 
 ## 8. Registro de cambios
+
+- 2026-12-19: Seguridad: migración de credenciales de `credenciales.md` a `.env` (plantilla en `.env.example`), `auth.py` y `kit_consultas/marfeel.py` actualizados para leer `.env`, `.gitignore` reforzado (incluye `.env`, `credenciales.md`, `token.json`, `prof*/`, `*.bak*`, `*.log` y `marfeel_redaccion.zip`), historial de Git reescrito sin secretos ni perfiles Edge, `kit_consultas.zip` eliminado del repo.
 
 - 2026-11-17: Refactor para periodos arbitrarios (semana o mes): `periodos.py`, `correr_periodo.py`, `historico_noche.py`; `descargar.ejecutar()` y `medium_por_url.ejecutar()` reciben la carpeta del periodo; `ErrorAPI`, contadores de peticiones, documentación de errores y detección de posible límite. Probado sin API (CSV de medium regenerados idénticos, cuadres y detección de límite simulada). Copia del código anterior en la carpeta temporal de la sesión.
 
