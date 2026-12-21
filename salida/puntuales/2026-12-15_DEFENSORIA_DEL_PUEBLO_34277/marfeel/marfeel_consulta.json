@@ -1,0 +1,39 @@
+{
+ "dates": {
+  "groupedBy": "daily",
+  "range": {
+   "start": "2026-12-11",
+   "end": "2026-12-15"
+  }
+ },
+ "filters": [
+  {
+   "filter": "domain",
+   "op": "eq",
+   "value": [
+    "www.eluniversal.com.co"
+   ]
+  },
+  {
+   "filter": "url",
+   "op": "eq",
+   "value": [
+    "https://www.eluniversal.com.co/colombia/2026/12/11/trafico-de-fauna-en-colombia-mas-de-164-mil-animales-silvestres-afectados-en-cuatro-anos/"
+   ]
+  }
+ ],
+ "groupBy": [],
+ "metrics": [
+  "pageViewsTotal",
+  "uniqueUsers",
+  "averageDurationPerPage"
+ ],
+ "granularity": "none",
+ "discardOld": false,
+ "from": 0,
+ "limit": 500,
+ "order": {
+  "metric": "pageViewsTotal",
+  "sort": "DESC"
+ }
+}

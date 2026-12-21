@@ -1,0 +1,39 @@
+{
+ "dates": {
+  "groupedBy": "daily",
+  "range": {
+   "start": "2026-10-25",
+   "end": "2026-12-15"
+  }
+ },
+ "filters": [
+  {
+   "filter": "domain",
+   "op": "eq",
+   "value": [
+    "www.eluniversal.com.co"
+   ]
+  },
+  {
+   "filter": "url",
+   "op": "eq",
+   "value": [
+    "https://www.eluniversal.com.co/cartagena/2026/10/25/historia-del-pasaje-dager-una-joya-republicana-del-centro-historico-de-cartagena/"
+   ]
+  }
+ ],
+ "groupBy": [],
+ "metrics": [
+  "pageViewsTotal",
+  "uniqueUsers",
+  "averageDurationPerPage"
+ ],
+ "granularity": "none",
+ "discardOld": false,
+ "from": 0,
+ "limit": 500,
+ "order": {
+  "metric": "pageViewsTotal",
+  "sort": "DESC"
+ }
+}
