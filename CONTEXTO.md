@@ -378,3 +378,6 @@ Ajuste OC-1-566 (2026-11-25): el informe quedó en 6 slides (cover, ficha, compu
 - Informe alianza Cámara (e52c6204-…): copia local guardada en salida/puntuales/2026-12-16_CAMARA_COMERCIO_ALIANZA/ (slides en _deck/project, gen.py, patch.py, datos.md).
 - Informe alianza Cámara (e52c6204-…): 4.ª actualización 2026-12-16, cambiaron las cifras de Instagram de la hoja. Total IG: 11 piezas, 162.148 visualizaciones, 3.468 interacciones (general 9 / 120.113 / 2.950; CISE 2 / 42.035 / 518). Web sin cambios (30 artículos, 21.077 visitas). Top 3 IG por visualizaciones: Lanzamiento 23.032, Asociaciones circulares 21.255, Mi barrio 14.250 (Morezion 13.634 sale del top 3). Detalle por pieza en datos.md de la carpeta del informe.
 - Informe alianza Cámara (e52c6204-…): 5.ª actualización, solo cambió el alcance de Expocaribe (pieza 11): 1.229 → 7.148 (anexo C). Totales iguales.
+
+## 2026-12-26 · Informe puntual Procuraduría General de la Nación
+- Dos carruseles (Instagram eluniversalctg y Facebook El Universal, 10 nov 2026). Carpeta `salida/puntuales/2026-12-26_PROCURADURIA/`; artefacto https://claude.ai/artifact/9YkDouCjLUTtjaRTGhKrFa (portada, ficha, publicaciones, resultados, cierre). Cifras conjuntas (publicación cruzada): 8.728 visualizaciones, 3.695 espectadores, 18 me gusta, 2 compartidos, 5 visitas al perfil. Sin número de orden ni consulta a Marfeel.
