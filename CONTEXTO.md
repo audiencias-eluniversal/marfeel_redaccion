@@ -381,3 +381,10 @@ Ajuste OC-1-566 (2026-11-25): el informe quedó en 6 slides (cover, ficha, compu
 
 ## 2026-12-26 · Informe puntual Procuraduría General de la Nación
 - Dos carruseles (Instagram eluniversalctg y Facebook El Universal, 10 nov 2026). Carpeta `salida/puntuales/2026-12-26_PROCURADURIA/`; artefacto https://claude.ai/artifact/9YkDouCjLUTtjaRTGhKrFa (portada, ficha, publicaciones, resultados, cierre). Cifras conjuntas (publicación cruzada): 8.728 visualizaciones, 3.695 espectadores, 18 me gusta, 2 compartidos, 5 visitas al perfil. Sin número de orden ni consulta a Marfeel.
+
+## Informes puntuales Binance (2026-12-27) · `salida/puntuales/2026-12-27_BINANCE/`
+- Orden 3887 (Pay Later): 9.213 visualizaciones, aprobado · https://claude.ai/artifact/GMJRpn8DRLBLE6M6RwKBYp
+- Orden 3907 (más de 1.000 acciones): 6.296 visualizaciones, aprobado · https://claude.ai/artifact/XB7u62XhuvNZDcfR2jLnPY
+- Reglas: solo visualizaciones (por canal y total), capturas sin retocar, sin dar peso a fechas, contenido digital.
+- Ambos incluyen Native Ads tras el artículo (distribución para sumar visitas, sin cifras).
+- Fuentes: Marfeel (artículo), API de Meta vía `D:\workspaces\meta_eu` (reel, Facebook), captura (historia), equipo (X).
